@@ -45,6 +45,20 @@ Không đồng bộ: `.credentials.json` (chạy `/login`), `~/.claude.json`, hi
 
 Máy mới: clone repo về `D:\Personal-Skills`, cài Claude Code, rồi chạy `setup.ps1`. Chạy thử riêng phần Claude: `claude-config\install.ps1 -WhatIf`.
 
+### Cài MCP trên máy mới
+
+`setup.ps1` chỉ thêm MCP khi venv đã có. Clone và tạo venv trước (đặt `PIP_CACHE_DIR=D:\Caches\pip` trong cửa sổ đang dùng), rồi chạy lại `setup.ps1`:
+
+| MCP | Repo / thư mục | Venv và cài gói |
+| --- | --- | --- |
+| `word_document_server` | có sẵn trong repo này: `document-authoring\word-mcp` | `document-authoring\.venv`, `pip install -r document-authoring\word-mcp\requirements.txt` |
+| `ppt` | `github.com/GongRzhe/Office-PowerPoint-MCP-Server` → `D:\Tools\Office-PowerPoint-MCP-Server-main` | `.venv` trong thư mục đó, `pip install -r requirements.txt` rồi **`pip install "mcp[cli]<2"`** |
+| `kicad` | `github.com/Seeed-Studio/kicad-mcp-server` → `%USERPROFILE%\kicad-mcp-server` | `.venv` trong thư mục đó (Python ≥ 3.10; với 3.14 nâng pip ≥ 26 trước), `pip install -e .`; cần KiCad 10 ở `C:\Program Files\KiCad\10.0` cho `kicad-cli` |
+
+- **PowerPoint MCP cần `mcp<2`.** `requirements.txt` của nó không giới hạn phiên bản; `mcp` 2.x bỏ `mcp.server.fastmcp` nên server tắt ngay khi chạy (`claude mcp list` báo `Failed`, `CONNECTION_CLOSED`). Gặp lỗi 2026-11-27 trên máy thứ hai; laptop chạy được với `mcp` 1.30.0.
+- Plugin axon cần `gitlab.com/tmt_ai/tmt-marketplace` clone về `D:\TMT\tmt-marketplace`.
+- Kiểm tra sau khi cài: mở lại `claude`, gõ `/mcp`.
+
 ## Một nguồn chỉnh sửa
 
 Sửa trực tiếp các thư mục tại đây. Các đường dẫn cùng tên trong `C:\Users\letha\.codex\skills` là junction dẫn về bản gốc này; chúng chỉ phục vụ máy hiện tại, không phải file để đưa vào Git. AXON nằm ở khu vực plugin riêng, không được sao chép vào collection này.
