@@ -9,6 +9,7 @@
 | [presentation-from-reference](presentation-from-reference/SKILL.md) | Làm PowerPoint theo nền mẫu, nội dung và ảnh có nguồn. |
 | [tao-slide](tao-slide/SKILL.md) | Tạo bộ slide mới trên claude.ai Slides theo mẫu "Kem – xanh ngọc" khi không có file PPTX mẫu. |
 | [esp32-wifi-provisioning](esp32-wifi-provisioning/SKILL.md) | Firmware ESP32 dùng WiFi: lưu mạng trong `D:\Secrets` (ngoài git), tự lấy mạng PC khi không có mạng đã lưu ở gần, sinh `wifi_secrets.h` (gitignore), module NVS nhiều mạng + trang cấu hình. |
+| [bao-giai-phap](bao-giai-phap/SKILL.md) | Báo giải pháp khi khách xin đổi tính năng: chỉ ra chỗ mâu thuẫn, soạn tin trả lời, PDF phương án trung lập, khách chốt mới code; render Markdown → PDF (logo / tên đơn vị tùy chọn). Không dùng trong repo TMT. |
 | [web-ui-style](web-ui-style/SKILL.md) | Phong cách giao diện web/dashboard: tối giản đơn sắc, viền chuyển sáng mảnh, góc khung ngắm; quy tắc ThingsBoard. |
 
 ## Quy tắc bắt buộc cho mọi skill
@@ -30,6 +31,20 @@
 
 Thêm skill mới hoặc cài trên máy mới: chạy `powershell -ExecutionPolicy Bypass -File D:\Personal-Skills\setup.ps1` (thêm `-WhatIf` để chạy thử, `-All` để cài cả host chưa có thư mục cấu hình). Script tự bỏ qua host chưa cài và không ghi đè thứ đã có.
 
+## Cấu hình Claude Code (`claude-config/`)
+
+`setup.ps1` gọi thêm `claude-config\install.ps1` cho Claude. Script chỉ **thêm thứ còn thiếu**, không ghi đè:
+
+| File | Làm gì |
+| --- | --- |
+| `settings.template.json` | Tạo `~/.claude/settings.json` nếu chưa có; nếu đã có thì chỉ thêm key cấp cao còn thiếu (có backup `settings.json.bak-<giờ>`). `remoteControlAtStartup` luôn được đặt `true` theo GLOBAL_RULES. Hook media bar bị bỏ nếu máy không có `D:\Tools\desktop-tweaks\media-controller\venv`. |
+| `statusline.ps1` | Chép vào `~/.claude` nếu chưa có. |
+| `mcp-servers.json` | Thêm MCP `word_document_server`, `ppt`, `kicad` bằng `claude mcp add -s user`, chỉ khi lệnh của server có trên máy và chưa cấu hình. `{{USERPROFILE}}` được thay bằng thư mục user. |
+
+Không đồng bộ: `.credentials.json` (chạy `/login`), `~/.claude.json`, history, sessions, cache. Plugin `axon` cần repo `D:\TMT\tmt-marketplace`. Sửa cấu hình trên máy này thì cập nhật lại file tương ứng ở đây.
+
+Máy mới: clone repo về `D:\Personal-Skills`, cài Claude Code, rồi chạy `setup.ps1`. Chạy thử riêng phần Claude: `claude-config\install.ps1 -WhatIf`.
+
 ## Một nguồn chỉnh sửa
 
 Sửa trực tiếp các thư mục tại đây. Các đường dẫn cùng tên trong `C:\Users\letha\.codex\skills` là junction dẫn về bản gốc này; chúng chỉ phục vụ máy hiện tại, không phải file để đưa vào Git. AXON nằm ở khu vực plugin riêng, không được sao chép vào collection này.
@@ -41,4 +56,4 @@ Mỗi skill có `SKILL.md`, kèm `scripts/`, `assets/` hoặc `references/` nế
 - Root collection: `D:\Personal-Skills`.
 - Lưu mã và tài nguyên cần thiết; bỏ qua môi trường ảo, cache và file máy cá nhân theo `.gitignore`.
 - `document-authoring/word-mcp` chứa nguồn server cần cho skill, không chứa môi trường đang chạy. Cài công cụ trên máy mới theo tài liệu của nó.
-- Chưa tạo remote, commit hoặc push trong lần gom này. Khi có yêu cầu push, kiểm tra nội dung staged và remote thực tế trước.
+- Remote: GitHub `galaxy31122004-arch/document-authoring` (**public**). Trước khi push, kiểm tra nội dung staged không có secret, mật khẩu WiFi hay thông tin cá nhân.

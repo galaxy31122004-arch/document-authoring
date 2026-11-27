@@ -1,0 +1,20 @@
+{
+  "word_document_server": {
+    "type": "stdio",
+    "command": "D:/Personal-Skills/document-authoring/.venv/Scripts/python.exe",
+    "args": ["-m", "word_document_server.main"],
+    "env": { "PYTHONPATH": "D:/Personal-Skills/document-authoring/word-mcp" }
+  },
+  "ppt": {
+    "type": "stdio",
+    "command": "D:/Tools/Office-PowerPoint-MCP-Server-main/.venv/Scripts/python.exe",
+    "args": ["D:/Tools/Office-PowerPoint-MCP-Server-main/ppt_mcp_server.py"],
+    "env": {}
+  },
+  "kicad": {
+    "type": "stdio",
+    "command": "{{USERPROFILE}}/kicad-mcp-server/.venv/Scripts/python.exe",
+    "args": ["-m", "kicad_mcp_server"],
+    "env": { "KICAD_CLI": "C:/Program Files/KiCad/10.0/bin/kicad-cli.exe" }
+  }
+}

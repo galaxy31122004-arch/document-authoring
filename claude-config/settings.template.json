@@ -1,0 +1,43 @@
+{
+  "env": {
+    "CLAUDE_CODE_NO_FLICKER": "1"
+  },
+  "permissions": {
+    "allow": [],
+    "deny": [],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "\"D:\\Tools\\desktop-tweaks\\media-controller\\venv\\Scripts\\python.exe\" \"D:\\Tools\\desktop-tweaks\\media-controller\\agent-status.py\" running claude", "timeout": 5 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "\"D:\\Tools\\desktop-tweaks\\media-controller\\venv\\Scripts\\python.exe\" \"D:\\Tools\\desktop-tweaks\\media-controller\\agent-status.py\" done claude", "timeout": 5 } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command", "command": "\"D:\\Tools\\desktop-tweaks\\media-controller\\venv\\Scripts\\python.exe\" \"D:\\Tools\\desktop-tweaks\\media-controller\\agent-status.py\" end claude", "timeout": 5 } ] }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"{{CLAUDE_HOME}}\\statusline.ps1\"",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "axon@tmt-plugins-official": true,
+    "frontend-design@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "tmt-plugins-official": {
+      "source": { "source": "directory", "path": "D:\\TMT\\tmt-marketplace" }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": { "effortLevel": "medium" }
+  },
+  "autoUpdatesChannel": "stable",
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "remoteControlAtStartup": true
+}

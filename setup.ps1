@@ -58,5 +58,8 @@ foreach ($h in $hosts) {
     Add-Content -Path $h.Rules -Encoding utf8 -Value "`n# Global rules`n$($h.Line)"
     Write-Host "  rule  $($h.Rules)"
   }
+
+  # Claude only: settings.json, status line and MCP servers from claude-config\ (adds what is missing, never overwrites).
+  if ($h.Name -eq 'Claude') { & (Join-Path $root 'claude-config\install.ps1') -ClaudeHome $h.Home -WhatIf:$WhatIfPreference }
 }
 Write-Host "Done. Word MCP (document-authoring) must still be installed by hand: see document-authoring\word-mcp."
