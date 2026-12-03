@@ -18,7 +18,8 @@
 namespace {
 constexpr uint8_t kMax = WIFI_NVS_MAX;
 constexpr uint32_t kLostRetryMs = 60000;       // reconnect by scanning after 60 s offline
-constexpr uint32_t kPortalRetryMs = 300000;    // while in portal, retry known networks every 5 min
+constexpr uint32_t kPortalRetryMs = 30000;     // while in portal (and nobody joined it), retry known networks every 30 s
+constexpr uint8_t kScanTries = 3;               // one scan right after boot can miss a weak AP
 constexpr uint8_t kBuiltIn = 0, kPortal = 1;
 
 struct Cred { String ssid, pass; uint8_t origin = kBuiltIn; };
@@ -112,12 +113,15 @@ bool connectKnown() {
   if (!n) { Serial.println("[wifi] no network stored"); return false; }
   int32_t best[kMax];
   for (uint8_t i = 0; i < kMax; i++) best[i] = INT32_MIN;
-  int found = WiFi.scanNetworks();
-  for (int j = 0; j < found; j++) {
-    int i = findSsid(list, n, WiFi.SSID(j));
-    if (i >= 0 && WiFi.RSSI(j) > best[i]) best[i] = WiFi.RSSI(j);
+  bool seen = false;
+  for (uint8_t t = 0; t < kScanTries && !seen; t++) {
+    int found = WiFi.scanNetworks();
+    for (int j = 0; j < found; j++) {
+      int i = findSsid(list, n, WiFi.SSID(j));
+      if (i >= 0 && WiFi.RSSI(j) > best[i]) { best[i] = WiFi.RSSI(j); seen = true; }
+    }
+    WiFi.scanDelete();
   }
-  WiFi.scanDelete();
 
   int8_t last = -1;
   if (prefs.begin("wifi", true)) { last = prefs.getChar("last", -1); prefs.end(); }
@@ -129,7 +133,11 @@ bool connectKnown() {
   for (uint8_t a = 0; a < m; a++)                         // last-good network goes first
     if (order[a] == last) { for (uint8_t b = a; b > 0; b--) std::swap(order[b], order[b - 1]); break; }
 
-  if (!m) Serial.println("[wifi] no known network in range");
+  if (!m) {
+    Serial.println("[wifi] no known network in range");
+    // A scan can miss a weak or busy AP: still try the last network that worked.
+    if (last >= 0 && last < n) order[m++] = (uint8_t)last;
+  }
   for (uint8_t a = 0; a < m; a++) {
     uint8_t i = order[a];
     if (tryConnect(list[i].ssid, list[i].pass)) {

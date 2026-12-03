@@ -1,0 +1,17 @@
+// Mẫu sơ đồ khối: khối trung tâm, đầu vào bên trái, đầu ra bên phải.
+digraph SoDoKhoi {
+    graph [rankdir=LR, nodesep=0.4, ranksep=0.8, fontname="Times New Roman,", fontsize=12, bgcolor=white];
+    node  [shape=box, fontname="Times New Roman,", fontsize=12, margin="0.2,0.1"];
+    edge  [fontname="Times New Roman,", fontsize=10, arrowsize=0.7];
+
+    nguon    [label="Khối nguồn"];
+    cam_bien [label="Khối cảm biến"];
+    mcu      [label="Khối xử lý trung tâm", penwidth=1.6];
+    chap_hanh[label="Khối chấp hành"];
+    mang     [label="Khối truyền thông"];
+
+    cam_bien -> mcu [label="tín hiệu"];
+    mcu -> chap_hanh [label="điều khiển"];
+    mcu -> mang [dir=both];
+    nguon -> {cam_bien mcu chap_hanh} [style=dashed];
+}

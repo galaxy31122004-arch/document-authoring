@@ -1,0 +1,19 @@
+// Mẫu lưu đồ có nhánh quyết định và vòng lặp. Sửa nhãn theo hệ thống thật.
+digraph LuuDo {
+    graph [rankdir=TB, nodesep=0.5, ranksep=0.4, fontname="Times New Roman,", fontsize=12, bgcolor=white];
+    node  [shape=box, fontname="Times New Roman,", fontsize=12, width=2.8, margin="0.15,0.08"];
+    edge  [fontname="Times New Roman,", fontsize=11, arrowsize=0.7];
+
+    bat_dau  [label="Bắt đầu", shape=box, style=rounded];
+    khoi_tao [label="Khởi tạo ngoại vi"];
+    doc      [label="Đọc dữ liệu đầu vào", shape=parallelogram];
+    kiem_tra [label="Điều kiện thỏa?", shape=diamond, width=2.2];
+    xu_ly    [label="Thực hiện tác động"];
+    cho      [label="Chờ chu kỳ kế tiếp"];
+
+    bat_dau -> khoi_tao -> doc -> kiem_tra;
+    kiem_tra -> xu_ly [label=" Có"];
+    kiem_tra -> cho   [label=" Không"];
+    xu_ly -> cho;
+    cho -> doc [constraint=false];
+}
