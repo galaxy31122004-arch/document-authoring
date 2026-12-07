@@ -8,6 +8,7 @@
 | [structured-workspace](structured-workspace/SKILL.md) | Tạo workspace, AGENTS.md và file dẫn hướng cho các AI. |
 | [presentation-from-reference](presentation-from-reference/SKILL.md) | Làm PowerPoint theo nền mẫu, nội dung và ảnh có nguồn. |
 | [tao-slide](tao-slide/SKILL.md) | Tạo bộ slide mới trên claude.ai Slides theo mẫu "Kem – xanh ngọc" khi không có file PPTX mẫu. |
+| [thuyet-trinh-pptx](thuyet-trinh-pptx/SKILL.md) | Slide thuyết trình PPTX phong cách xanh dương (Times New Roman, ít chữ, ảnh lớn) dựng bằng python-pptx (`deck_kit.py`), kèm NOI_DUNG, KICH_BAN_THUYET_TRINH, LOI_NOI; render kiểm tra qua PowerPoint. |
 | [esp32-wifi-provisioning](esp32-wifi-provisioning/SKILL.md) | Firmware ESP32 dùng WiFi: lưu mạng trong `D:\Secrets` (ngoài git), tự lấy mạng PC khi không có mạng đã lưu ở gần, sinh `wifi_secrets.h` (gitignore), module NVS nhiều mạng + trang cấu hình. |
 | [bao-giai-phap](bao-giai-phap/SKILL.md) | Báo giải pháp khi khách xin đổi tính năng: chỉ ra chỗ mâu thuẫn, soạn tin trả lời, PDF phương án trung lập, khách chốt mới code; render Markdown → PDF (logo / tên đơn vị tùy chọn). Không dùng trong repo TMT. |
 | [ve-luu-do](ve-luu-do/SKILL.md) | Vẽ lưu đồ, sơ đồ khối, sơ đồ trạng thái bằng Graphviz (DOT → PNG/SVG), đen trắng, chữ tiếng Việt, cho báo cáo. Cần `winget install --id Graphviz.Graphviz -e`. |
